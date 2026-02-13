@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TG Mini Casino</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        body { font-family: sans-serif; background: #1a1a1a; color: white; text-align: center; margin: 0; padding: 20px; }
+        .slot-machine { background: #333; border: 5px solid #ffd700; border-radius: 15px; padding: 20px; display: inline-block; margin-top: 50px; }
+        .slots { display: flex; font-size: 50px; margin-bottom: 20px; background: white; border-radius: 10px; padding: 10px; color: black; }
+        .slot { width: 60px; margin: 0 10px; }
+        button { background: #ffd700; border: none; padding: 15px 30px; font-size: 18px; font-weight: bold; border-radius: 10px; cursor: pointer; }
+        button:active { transform: scale(0.95); }
+        #status { margin-top: 20px; font-size: 20px; color: #ffd700; height: 24px; }
+    </style>
+</head>
+<body>
+    <h1>🎰 LUCK SLOT 🎰</h1>
+    
+    <div class="slot-machine">
+        <div class="slots">
+            <div id="slot1" class="slot">🍒</div>
+            <div id="slot2" class="slot">🍒</div>
+            <div id="slot3" class="slot">🍒</div>
+        </div>
+        <button onclick="spin()">SPIN!</button>
+    </div>
+
+    <div id="status"></div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Развернуть на весь экран
+
+        const emojis = ['🍒', '🍋', '💎', '7️⃣', '⭐'];
+
+        function spin() {
+            const status = document.getElementById('status');
+            status.innerText = "Крутим...";
+            
+            const results = [
+                emojis[Math.floor(Math.random() * emojis.length)],
+                emojis[Math.floor(Math.random() * emojis.length)],
+                emojis[Math.floor(Math.random() * emojis.length)]
+            ];
+
+            // Анимация задержки
+            setTimeout(() => {
+                document.getElementById('slot1').innerText = results[0];
+                document.getElementById('slot2').innerText = results[1];
+                document.getElementById('slot3').innerText = results[2];
+
+                if (results[0] === results[1] && results[1] === results[2]) {
+                    status.innerText = "JACKPOT! 🎉";
+                    // Отправляем данные боту, если нужно
+                    tg.sendData("Win: " + results[0]);
+                } else {
+                    status.innerText = "Попробуй еще раз!";
+                }
+            }, 500);
+        }
+    </script>
+</body>
+</html>
